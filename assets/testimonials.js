@@ -11,7 +11,7 @@
 --------------------------------------------------------------------------- */
 var TESTIMONIALS_CONFIG = {
   // Google Sheet -> File -> Share -> Publish to web -> the "Approved" tab, CSV
-  sheetCsvUrl: "",
+  sheetCsvUrl: "https://docs.google.com/spreadsheets/d/e/2PACX-1vSClpxlyrAUw8db5iJMq5CrMZz08rizyGYTQ9F80Hzyke8CHg-5gsCpx_mqSob4nkdgVxUbIlEQMcR3/pub?gid=1441120358&single=true&output=csv",
   // The public link to your Google Form
   formUrl: "https://docs.google.com/forms/d/e/1FAIpQLSfVv8yXSLWcTZ7gXlkBRIYvbP-4x-DTHIuQlZb82nNFBPQppg/viewform"
 };
