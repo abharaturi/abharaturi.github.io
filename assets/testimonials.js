@@ -96,7 +96,11 @@ var TESTIMONIALS_CONFIG = {
           role: iRole > -1 ? (r[iRole]||'').trim() : '',
           msg:  (r[iMsg]||'').trim()
         };
-      }).filter(function(t){ return t.msg; });
+      }).filter(function(t){
+        /* An empty FILTER emits #N/A; never render a spreadsheet error as a quote. */
+        if (!t.msg) return false;
+        return !/^#(N\/A|REF!|VALUE!|ERROR!|NAME\?|DIV\/0!)$/i.test(t.msg.trim());
+      });
 
       if (!items.length) return;
 
