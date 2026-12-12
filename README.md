@@ -28,8 +28,8 @@ That edit lives in the browser tab only; to make it permanent, edit the footer i
 
 ## This site is live
 
-Hosted on GitHub Pages at **https://raturiaman.github.io/abha-raturi-portfolio/**
-from the repo https://github.com/raturiaman/abha-raturi-portfolio
+Hosted on GitHub Pages at **https://abharaturi.github.io/**
+from the repo https://github.com/abharaturi/abharaturi.github.io
 
 To publish a change — edit a caption, add a work, update the contact details — run:
 
