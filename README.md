@@ -26,7 +26,18 @@ That edit lives in the browser tab only; to make it permanent, edit the footer i
 `installations`, `fineart`, `boards`, `rangoli`, `tyre`, `student`,
 `ink`, `popup`, `festival`, `nature` — defined at the top of `works.js`.
 
-## Hosting it for free
+## This site is live
+
+Hosted on GitHub Pages at **https://raturiaman.github.io/abha-raturi-portfolio/**
+from the repo https://github.com/raturiaman/abha-raturi-portfolio
+
+To publish a change — edit a caption, add a work, update the contact details — run:
+
+    git add -A && git commit -m "Describe the change" && git push
+
+The live site rebuilds itself within a minute or so.
+
+## Other free hosting
 
 The folder is a plain static site, so almost any static host works. Ranked by effort:
 
