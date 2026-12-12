@@ -10,7 +10,7 @@
   var moreWrap=document.getElementById('moreWrap'), moreBtn=document.getElementById('moreBtn'),
       moreCount=document.getElementById('moreCount');
 
-  document.getElementById('statWorks').textContent=WORKS.length;
+  document.getElementById('statWorks').setAttribute('data-count', WORKS.length);
 
   function catLabel(c){ return (CATEGORIES.find(function(x){return x.id===c})||{}).label||c; }
 

@@ -25,12 +25,14 @@
   var nums = document.querySelectorAll('[data-count]');
   function runCount(el){
     var target = parseInt(el.getAttribute('data-count'), 10);
-    if (reduce || !target) { el.textContent = target || el.textContent; return; }
+    var suffix = el.getAttribute('data-count-suffix') || '';
+    if (reduce || !target) { el.textContent = (target || el.textContent) + suffix; return; }
+    el.textContent = '0';                      /* zero it only now, not in the markup */
     var start = performance.now(), dur = 900;
     function tick(now){
       var p = Math.min(1, (now-start)/dur);
       var eased = 1 - Math.pow(1-p, 3);
-      el.textContent = Math.round(target*eased);
+      el.textContent = Math.round(target*eased) + (p < 1 ? '' : suffix);
       if (p < 1) requestAnimationFrame(tick);
     }
     requestAnimationFrame(tick);
