@@ -425,3 +425,26 @@ a:focus-visible,button:focus-visible,input:focus-visible,.item:focus-visible{
 @media(max-width:760px){.philosophy{padding:22px 20px}.philosophy > p{font-size:14.5px}}
 @media print{.philosophy{box-shadow:none;break-inside:avoid;padding:14px 16px}
   .cert{break-inside:avoid}}
+
+/* ---------- Testimonials ---------- */
+.quotes{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:26px}
+@media(max-width:1000px){.quotes{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:640px){.quotes{grid-template-columns:1fr}}
+.quote{margin:0;background:var(--white);border:1px solid var(--line);border-radius:14px;
+  padding:26px 24px 22px;position:relative;box-shadow:0 2px 12px rgba(0,0,0,.03)}
+.quote::before{content:"\201C";position:absolute;top:6px;left:18px;font-family:var(--serif);
+  font-size:56px;line-height:1;color:rgba(184,93,59,.22)}
+.quote blockquote{margin:0 0 15px;font-size:14.5px;line-height:1.75;color:#3C3C3C;position:relative}
+.quote figcaption{border-top:1px solid var(--line);padding-top:13px}
+.quote figcaption b{display:block;font-size:13.5px;font-weight:600}
+.quote figcaption span{display:block;font-size:12.5px;color:var(--slate);margin-top:2px}
+@media print{.quote{break-inside:avoid;box-shadow:none}}
+
+/* ---------- Feedback invitation ---------- */
+.feedback{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px;
+  background:var(--white);border:1px solid var(--line);border-radius:16px;padding:26px 28px;margin-top:30px}
+.feedback h3{font-family:var(--serif);font-size:19px;font-weight:600;margin:0 0 5px}
+.feedback p{margin:0;font-size:13.5px;color:var(--slate);max-width:52ch;line-height:1.65}
+.feedback .btn{flex:0 0 auto}
+@media(max-width:760px){.feedback{padding:22px 20px}.feedback .btn{width:100%;justify-content:center}}
+@media print{.feedback{display:none}}
