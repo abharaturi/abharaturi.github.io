@@ -7,16 +7,24 @@ A self-contained website. Open `index.html` in any browser; no internet or build
 
 | File | What it is |
 |---|---|
-| `index.html` | The whole site — layout, styling and behaviour |
-| `works.js` | The catalogue: one line per artwork (title, description, category) |
-| `images/` | 139 artworks, letterbox bars cropped off, resized for the web |
+| `index.html` | The works page — hero, artist statement, filters and the gallery |
+| `about.html` | About & Experience — mediums, teaching timeline, education, contact |
+| `assets/site.css` | All styling, shared by both pages |
+| `assets/gallery.js` | Gallery behaviour: filters, search, masonry, lightbox, print |
+| `works.js` | The catalogue: one line per artwork (title, description, category, size) |
+| `images/` | 139 artworks, letterbox bars cropped, resized for the web |
+
+The two pages each carry their own copy of the header and footer markup. That is
+deliberate — it keeps the site to plain files with no build step. If you change the
+contact details or the nav, change them in **both** HTML files.
 
 ## Editing
 
 **Change a title or description** — open `works.js`, edit the text between the quotes, save, reload.
 
-**Change contact details** — click the email, phone or location in the footer and type over it.
-That edit lives in the browser tab only; to make it permanent, edit the footer in `index.html`.
+**Change contact details** — edit the footer in `index.html` *and* `about.html`.
+
+**Change a job or degree** — edit `about.html` directly.
 
 **Add a new work** — drop the photo in `images/` named e.g. `ex-0063.jpg`, then add a line to
 `works.js` copying the shape of the lines around it (`w` and `h` are the image's pixel size).
