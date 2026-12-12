@@ -24,7 +24,7 @@
       b.type='button'; b.className='pill'+(c.id===active?' active':'');
       b.setAttribute('role','tab'); b.setAttribute('aria-selected',c.id===active);
       b.innerHTML=c.label+' <small>'+c.n+'</small>';
-      b.addEventListener('click',function(){active=c.id;buildPills();render()});
+      b.addEventListener('click',function(){active=c.id;buildPills();render();markDisciplines()});
       pills.appendChild(b);
     });
   }
@@ -171,5 +171,37 @@
     render();
   });
 
-  buildPills(); render();
+  /* ---- Browse by discipline: one card per category, jumps the filter ---- */
+  var discGrid=document.getElementById('discGrid');
+  function buildDisciplines(){
+    if(!discGrid) return;
+    discGrid.innerHTML='';
+    CATEGORIES.forEach(function(c){
+      var inCat=WORKS.filter(function(w){return w.cat===c.id});
+      if(!inCat.length) return;
+      /* representative image: the widest piece reads best in a 4:3 card */
+      var pick=inCat.slice().sort(function(a,b){return (b.w/b.h)-(a.w/a.h)})[0];
+      var b=document.createElement('button');
+      b.type='button'; b.className='disc'; b.setAttribute('data-cat',c.id);
+      b.setAttribute('aria-label','Show '+c.label+', '+inCat.length+' works');
+      b.innerHTML='<img loading="lazy" src="images/'+pick.id+'.jpg" alt="">'+
+        '<span class="veil"></span><span class="txt"><b>'+c.label+'</b>'+
+        '<span>'+inCat.length+' works</span></span>';
+      b.addEventListener('click',function(){
+        active=c.id; query=''; search.value='';
+        buildPills(); render(); markDisciplines();
+        document.getElementById('works').scrollIntoView({block:'start'});
+      });
+      discGrid.appendChild(b);
+    });
+    markDisciplines();
+  }
+  function markDisciplines(){
+    if(!discGrid) return;
+    [].forEach.call(discGrid.children,function(b){
+      b.classList.toggle('on', b.getAttribute('data-cat')===active);
+    });
+  }
+
+  buildPills(); buildDisciplines(); render();
 })();

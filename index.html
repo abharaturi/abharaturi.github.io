@@ -41,16 +41,16 @@
       </div>
     </div>
 
-    <div class="statement">
+    <div class="statement" data-reveal>
       <div class="card">
         <p class="label"><i></i><span>Artist Statement</span></p>
         <p>My work moves between fine art, traditional Indian folk motifs and large-scale experiential installations. Whether I am working on canvas, building intricate mixed-media pieces, or curating a school-wide art exhibition, the focus stays the same — telling a story through colour, texture and sustainable material.</p>
         <a class="more no-print" href="about.html">Read about her teaching and background →</a>
         <div class="stats">
-          <div class="stat"><b id="statWorks">139</b><span>Works</span></div>
-          <div class="stat"><b>9</b><span>Years Teaching</span></div>
-          <div class="stat"><b>5</b><span>Schools</span></div>
-          <div class="stat"><b>10</b><span>Disciplines</span></div>
+          <div class="stat"><b id="statWorks" data-count="139">0</b><span>Works</span></div>
+          <div class="stat"><b data-count="9">0</b><span>Years Teaching</span></div>
+          <div class="stat"><b data-count="5">0</b><span>Schools</span></div>
+          <div class="stat"><b data-count="10">0</b><span>Disciplines</span></div>
         </div>
       </div>
       <figure class="hero-figure" style="margin:0">
@@ -73,7 +73,16 @@
 
 <main>
   <div class="wrap">
-    <div class="section-head" id="works">
+    <section class="disciplines no-print" data-reveal aria-label="Browse by discipline">
+      <div class="section-head">
+        <p class="eyebrow">Ten Disciplines</p>
+        <h2>Browse by Discipline</h2>
+        <p>Pick a discipline to filter the gallery, or scroll on for everything.</p>
+      </div>
+      <div class="disc-grid" id="discGrid"></div>
+    </section>
+
+    <div class="section-head" id="works" data-reveal>
       <h2 id="sectionTitle">Selected Works</h2>
       <p id="sectionCount">Showing all works</p>
     </div>
@@ -120,7 +129,12 @@
   </div>
 </div>
 
+<button id="toTop" type="button" class="no-print" aria-label="Back to top">
+  <svg viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 19V5M5 12l7-7 7 7"/></svg>
+</button>
+
 <script src="works.js"></script>
 <script src="assets/gallery.js"></script>
+<script src="assets/ui.js"></script>
 </body>
 </html>

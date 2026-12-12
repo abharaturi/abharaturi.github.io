@@ -323,3 +323,80 @@ footer{background:var(--white);border-top:1px solid var(--line);margin-top:64px;
   .about-hero img{max-height:70mm}
   .backlink{display:none}
 }
+
+/* ---------- Motion & interaction ---------- */
+[data-reveal]{opacity:0;transform:translateY(18px);
+  transition:opacity .7s cubic-bezier(.22,.61,.36,1), transform .7s cubic-bezier(.22,.61,.36,1)}
+[data-reveal].shown{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){
+  [data-reveal]{opacity:1;transform:none;transition:none}
+  *{scroll-behavior:auto!important}
+}
+
+/* Visible keyboard focus — schools often check accessibility */
+a:focus-visible,button:focus-visible,input:focus-visible,.item:focus-visible{
+  outline:2.5px solid var(--terracotta);outline-offset:3px;border-radius:6px}
+
+#toTop{position:fixed;right:22px;bottom:22px;z-index:60;width:46px;height:46px;border-radius:50%;
+  background:var(--indigo);color:#fff;border:0;display:flex;align-items:center;justify-content:center;
+  box-shadow:0 8px 24px rgba(0,0,0,.2);opacity:0;pointer-events:none;transform:translateY(10px);
+  transition:opacity .25s,transform .25s}
+#toTop.show{opacity:1;pointer-events:auto;transform:none}
+#toTop:hover{background:var(--terracotta)}
+#toTop svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2.2}
+@media print{#toTop{display:none}}
+
+/* ---------- Discipline browser (works page) ---------- */
+.disciplines{margin:0 0 34px}
+.disc-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-top:20px}
+@media(max-width:1100px){.disc-grid{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:700px){.disc-grid{grid-template-columns:repeat(2,1fr);gap:11px}}
+.disc{position:relative;border-radius:13px;overflow:hidden;border:1px solid var(--line);
+  aspect-ratio:4/3;padding:0;cursor:pointer;background:#EDE8E0;display:block;text-align:left;transition:.25s}
+.disc:hover{transform:translateY(-3px);box-shadow:0 12px 28px rgba(0,0,0,.13);border-color:#D6CEC1}
+.disc img{width:100%;height:100%;object-fit:cover;transition:transform .55s ease}
+.disc:hover img{transform:scale(1.07)}
+.disc .veil{position:absolute;inset:0;background:linear-gradient(transparent 28%,rgba(18,16,14,.85))}
+.disc .txt{position:absolute;left:0;right:0;bottom:0;padding:12px 13px;color:#fff}
+.disc .txt b{display:block;font-family:var(--serif);font-size:14.5px;font-weight:600;line-height:1.25}
+.disc .txt span{font-size:11px;letter-spacing:.09em;text-transform:uppercase;opacity:.85}
+.disc.on{outline:2.5px solid var(--terracotta);outline-offset:2px}
+@media print{.disciplines{display:none}}
+
+/* ---------- Grouped skills ---------- */
+.skill-group{margin-bottom:22px}
+.skill-group:last-child{margin-bottom:0}
+.skill-group h4{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--terracotta);
+  font-weight:600;margin:0 0 10px}
+.skills-wide{display:grid;grid-template-columns:repeat(2,1fr);gap:26px 40px;margin-top:26px}
+@media(max-width:860px){.skills-wide{grid-template-columns:1fr;gap:22px}}
+
+/* ---------- Signature projects ---------- */
+.projects{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:26px}
+@media(max-width:1000px){.projects{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:640px){.projects{grid-template-columns:1fr}}
+.project{background:var(--white);border:1px solid var(--line);border-radius:14px;overflow:hidden;
+  box-shadow:0 2px 12px rgba(0,0,0,.03);transition:.25s;display:flex;flex-direction:column}
+.project:hover{box-shadow:0 14px 32px rgba(0,0,0,.09);transform:translateY(-3px)}
+.project .shot{aspect-ratio:16/10;overflow:hidden;background:#EDE8E0}
+.project .shot img{width:100%;height:100%;object-fit:cover;transition:transform .55s}
+.project:hover .shot img{transform:scale(1.05)}
+.project .body{padding:17px 18px 19px;flex:1}
+.project h3{font-family:var(--serif);font-size:17.5px;font-weight:600;margin:0 0 7px;line-height:1.3}
+.project p{margin:0;font-size:13.5px;line-height:1.65;color:var(--slate)}
+.project .scale{display:inline-block;margin-top:11px;font-size:10.5px;letter-spacing:.1em;
+  text-transform:uppercase;font-weight:600;color:var(--indigo);background:rgba(43,58,85,.08);
+  padding:4px 10px;border-radius:999px}
+@media print{.project{break-inside:avoid;box-shadow:none}}
+
+/* ---------- Section nav rail (about page) ---------- */
+.rail{position:sticky;top:0;z-index:30;background:rgba(250,248,245,.94);backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);padding:12px 0}
+.rail-inner{display:flex;gap:26px;overflow-x:auto;scrollbar-width:none}
+.rail-inner::-webkit-scrollbar{display:none}
+.rail a{flex:0 0 auto;font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;font-weight:600;
+  color:var(--slate);text-decoration:none;padding:4px 0;border-bottom:2px solid transparent;transition:.18s}
+.rail a:hover{color:var(--charcoal)}
+.rail a.active{color:var(--terracotta);border-bottom-color:var(--terracotta)}
+@media(max-width:760px){.rail{padding:10px 0}.rail-inner{gap:18px}.rail a{font-size:11.5px}}
+@media print{.rail{display:none}}
