@@ -8,7 +8,8 @@ A self-contained website. Open `index.html` in any browser; no internet or build
 | File | What it is |
 |---|---|
 | `index.html` | The works page — hero, artist statement, filters and the gallery |
-| `about.html` | About & Experience — mediums, teaching timeline, education, contact |
+| `about/index.html` | About & Experience — served at `/about/`, no .html in the URL |
+| `about.html` | A redirect to `/about/`, so links shared before the move still work |
 | `assets/site.css` | All styling, shared by both pages |
 | `assets/gallery.js` | Gallery behaviour: filters, search, masonry, lightbox, print |
 | `assets/ui.js` | Reveal on scroll, stat counters, section rail, back-to-top |
@@ -24,9 +25,12 @@ contact details or the nav, change them in **both** HTML files.
 
 **Change a title or description** — open `works.js`, edit the text between the quotes, save, reload.
 
-**Change contact details** — edit the footer in `index.html` *and* `about.html`.
+**Change contact details** — edit the footer in `index.html` *and* `about/index.html`.
 
-**Change a job or degree** — edit `about.html` directly.
+**Change a job or degree** — edit `about/index.html` directly.
+
+> Paths inside `about/index.html` start with `../` because it sits one folder down.
+> A new image there is `../images/x.jpg`, not `images/x.jpg`.
 
 **Add a new work** — drop the photo in `images/` named e.g. `ex-0063.jpg`, then add a line to
 `works.js` copying the shape of the lines around it (`w` and `h` are the image's pixel size).
