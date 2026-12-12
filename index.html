@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Abha Raturi — Visual Arts &amp; Art Education Portfolio</title>
+<meta name="claude:search" content="A portfolio gallery of 139 original artworks by Abha Raturi, a visual artist and art educator. Visitors filter by discipline, search by keyword, and click any piece to open a large view with captions and arrow-key navigation. The look is warm editorial print: cream paper, Playfair Display headings and a masonry grid of photographs. It covers installations, canvas painting, display boards, rangoli, upcycled tyre sculpture, school exhibitions and handmade greeting cards.">
+<meta name="description" content="Portfolio of Abha Raturi — visual artist and art educator. Installations, fine art, display boards, rangoli, sustainable tyre art, student exhibitions and handmade greeting cards." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+<style>
+:root{
+  --alabaster:#FAF8F5; --charcoal:#1F1F1F; --terracotta:#B85D3B;
+  --indigo:#2B3A55; --slate:#5A6270; --line:#E6E1D9; --white:#fff;
+  --serif:"Playfair Display",Georgia,"Times New Roman",serif;
+  --sans:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--alabaster);color:var(--charcoal);font-family:var(--sans);
+     -webkit-font-smoothing:antialiased;line-height:1.5}
+img{display:block;max-width:100%}
+button{font:inherit;cursor:pointer}
+.wrap{max-width:1360px;margin:0 auto;padding:0 24px}
+.accent-bar{height:6px;background:linear-gradient(90deg,var(--indigo),var(--terracotta),var(--indigo))}
+
+/* ---------- Header ---------- */
+header{padding:48px 0 0;border-bottom:1px solid var(--line)}
+.eyebrow{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--terracotta);
+         font-weight:600;margin:0 0 10px}
+h1{font-family:var(--serif);font-size:clamp(40px,6vw,68px);font-weight:600;letter-spacing:-.02em;
+   margin:0;line-height:1.02}
+.role{font-size:clamp(17px,2vw,21px);font-weight:500;color:var(--indigo);margin:10px 0 4px}
+.creds{font-size:14px;color:var(--slate);margin:0}
+.creds .sep{color:#CFC8BC;margin:0 10px}
+.head-top{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:24px}
+.actions{display:flex;gap:10px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:11px 18px;border-radius:10px;
+     font-size:14px;font-weight:500;border:1px solid transparent;text-decoration:none;transition:.18s}
+.btn-primary{background:var(--indigo);color:#fff}
+.btn-primary:hover{background:#22304a}
+.btn-ghost{background:var(--white);color:var(--charcoal);border-color:var(--line)}
+.btn-ghost:hover{border-color:var(--terracotta);color:var(--terracotta)}
+.btn svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:1.8}
+
+.statement{display:grid;grid-template-columns:1.35fr 1fr;gap:36px;align-items:stretch;margin:38px 0 0;padding-bottom:44px}
+.statement .card{background:var(--white);border:1px solid var(--line);border-radius:16px;padding:28px 30px;
+                 box-shadow:0 2px 14px rgba(0,0,0,.03)}
+.label{display:flex;align-items:center;gap:10px;margin:0 0 14px}
+.label i{width:26px;height:2px;background:var(--terracotta);display:inline-block}
+.label span{font-size:11px;letter-spacing:.2em;text-transform:uppercase;font-weight:600;color:var(--indigo)}
+.statement p{margin:0;font-size:15.5px;line-height:1.75;color:#3C3C3C}
+.statement p + p{margin-top:14px}
+.hero-figure{border-radius:16px;overflow:hidden;border:1px solid var(--line);position:relative;background:#EDE8E0}
+.hero-figure img{width:100%;height:100%;object-fit:cover;min-height:260px}
+.hero-figure figcaption{position:absolute;left:0;right:0;bottom:0;padding:26px 22px 16px;color:#fff;
+  font-size:12.5px;letter-spacing:.04em;background:linear-gradient(transparent,rgba(20,18,16,.82))}
+
+.stats{display:flex;gap:40px;flex-wrap:wrap;margin-top:22px}
+.stat b{font-family:var(--serif);font-size:30px;font-weight:600;display:block;line-height:1}
+.stat span{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--slate)}
+
+/* ---------- Toolbar ---------- */
+.toolbar{position:sticky;top:0;z-index:30;background:rgba(250,248,245,.93);
+         backdrop-filter:blur(10px);border-bottom:1px solid var(--line);padding:14px 0}
+.toolbar-inner{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.pills{display:flex;gap:8px;overflow-x:auto;flex:1;min-width:0;padding-bottom:2px;scrollbar-width:none}
+.pills::-webkit-scrollbar{display:none}
+.pill{flex:0 0 auto;padding:8px 15px;border-radius:999px;font-size:13px;font-weight:500;
+      background:var(--white);color:var(--slate);border:1px solid var(--line);white-space:nowrap;transition:.16s}
+.pill:hover{border-color:rgba(184,93,59,.5);color:var(--charcoal)}
+.pill.active{background:var(--indigo);color:#fff;border-color:var(--indigo)}
+.pill small{opacity:.7;font-size:11px;margin-left:5px}
+.search{position:relative;flex:0 0 220px}
+.search input{width:100%;padding:9px 14px 9px 34px;border-radius:999px;border:1px solid var(--line);
+  background:var(--white);font-size:13px;color:var(--charcoal);outline:none}
+.search input:focus{border-color:var(--terracotta)}
+.search svg{position:absolute;left:12px;top:50%;transform:translateY(-50%);width:14px;height:14px;
+  stroke:var(--slate);fill:none;stroke-width:2}
+
+/* ---------- Gallery ---------- */
+main{padding:38px 0 0}
+.section-head{margin:0 0 24px}
+.section-head h2{font-family:var(--serif);font-size:30px;font-weight:600;margin:0}
+.section-head p{margin:6px 0 0;font-size:14px;color:var(--slate)}
+.grid{display:flex;align-items:flex-start;gap:22px}
+.col{flex:1 1 0;min-width:0;display:flex;flex-direction:column;gap:22px}
+.item{background:var(--white);border:1px solid var(--line);
+      border-radius:14px;overflow:hidden;box-shadow:0 2px 12px rgba(0,0,0,.03);transition:.25s;
+      display:block;width:100%;text-align:left;padding:0;font-family:inherit;color:inherit}
+.item:hover{box-shadow:0 14px 32px rgba(0,0,0,.09);transform:translateY(-3px);border-color:#DCD5C9}
+.item .frame{position:relative;background:#F1ECE4;overflow:hidden}
+.item .frame img{width:100%;height:auto;display:block;transition:transform .5s ease}
+.item:hover .frame img{transform:scale(1.035)}
+.item .frame::after{content:"View";position:absolute;right:10px;bottom:10px;background:rgba(31,31,31,.82);
+  color:#fff;font-size:11px;letter-spacing:.08em;text-transform:uppercase;padding:5px 10px;border-radius:6px;
+  opacity:0;transform:translateY(5px);transition:.22s}
+.item:hover .frame::after{opacity:1;transform:translateY(0)}
+.item .meta{padding:14px 16px 16px}
+.tag{display:inline-block;font-size:10.5px;letter-spacing:.09em;text-transform:uppercase;font-weight:600;
+     color:var(--terracotta);background:rgba(184,93,59,.09);padding:3px 9px;border-radius:999px}
+.item h3{font-family:var(--serif);font-size:17px;font-weight:600;margin:9px 0 5px;line-height:1.3}
+.item p{margin:0;font-size:13px;line-height:1.6;color:var(--slate)}
+.empty{text-align:center;padding:70px 0;color:var(--slate);font-size:15px}
+
+/* ---------- Mediums ---------- */
+.mediums{margin-top:26px;padding:52px 0 0;border-top:1px solid var(--line)}
+.cards4{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:24px}
+@media(max-width:980px){.cards4{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:520px){.cards4{grid-template-columns:1fr}}
+.mcard{background:var(--white);border:1px solid var(--line);border-radius:14px;padding:22px}
+.mcard .ic{width:38px;height:38px;border-radius:10px;display:flex;align-items:center;justify-content:center;margin-bottom:14px}
+.mcard .ic svg{width:19px;height:19px;fill:none;stroke-width:1.7}
+.ic-i{background:rgba(43,58,85,.09);color:var(--indigo)}
+.ic-t{background:rgba(184,93,59,.1);color:var(--terracotta)}
+.mcard h3{font-family:var(--serif);font-size:17px;font-weight:600;margin:0 0 7px}
+.mcard p{margin:0;font-size:13.5px;line-height:1.65;color:var(--slate)}
+
+/* ---------- Footer ---------- */
+footer{background:var(--white);border-top:1px solid var(--line);margin-top:64px;padding:44px 0}
+.foot{display:flex;flex-wrap:wrap;gap:32px;justify-content:space-between;align-items:flex-start}
+.foot h2{font-family:var(--serif);font-size:24px;font-weight:600;margin:0}
+.foot .sub{font-size:13.5px;color:var(--slate);margin:4px 0 0}
+.foot .tip{font-size:12px;color:var(--terracotta);margin:12px 0 0}
+.contact{display:grid;grid-template-columns:repeat(3,auto);gap:34px}
+@media(max-width:620px){.contact{grid-template-columns:1fr;gap:18px}}
+.contact .k{font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:#A9A094;font-weight:600;margin:0 0 4px}
+.contact .v{font-size:14.5px;font-weight:500;margin:0;border-radius:5px;padding:1px 4px;margin-left:-4px}
+.contact .v:hover{background:rgba(184,93,59,.07)}
+.contact .v:focus{outline:1.5px solid var(--terracotta);background:#fff}
+.colophon{margin-top:34px;padding-top:20px;border-top:1px solid var(--line);font-size:12px;color:#9C9589}
+
+/* ---------- Lightbox ---------- */
+.lb{position:fixed;inset:0;z-index:100;background:rgba(18,17,16,.95);display:none;
+    align-items:center;justify-content:center;flex-direction:column;padding:24px}
+.lb.open{display:flex}
+.lb-stage{flex:1;display:flex;align-items:center;justify-content:center;width:100%;min-height:0}
+.lb-stage img{max-width:min(1100px,92vw);max-height:76vh;width:auto;height:auto;object-fit:contain;
+  border-radius:4px;box-shadow:0 24px 60px rgba(0,0,0,.5)}
+.lb-cap{width:100%;max-width:820px;text-align:center;color:#fff;padding:20px 10px 4px}
+.lb-cap .tagline{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:#E2A98C;font-weight:600}
+.lb-cap h3{font-family:var(--serif);font-size:23px;font-weight:600;margin:7px 0 6px}
+.lb-cap p{margin:0;font-size:14px;line-height:1.65;color:#C4BEB6}
+.lb-cap .count{margin-top:12px;font-size:12px;color:#8A847C;letter-spacing:.08em}
+.lb-btn{position:absolute;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);
+  color:#fff;width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;transition:.18s}
+.lb-btn:hover{background:rgba(255,255,255,.22)}
+.lb-btn svg{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:2}
+.lb-prev{left:22px;top:50%;transform:translateY(-50%)}
+.lb-next{right:22px;top:50%;transform:translateY(-50%)}
+.lb-close{right:22px;top:22px}
+@media(max-width:700px){.lb-prev{left:10px}.lb-next{right:10px}.lb-stage img{max-height:60vh}}
+
+/* ---------- Print ---------- */
+@media print{
+  @page{size:A4;margin:12mm 10mm}
+  html,body{background:#fff!important}
+  body{-webkit-print-color-adjust:exact;print-color-adjust:exact;font-size:10pt}
+  .no-print,.toolbar,.lb{display:none!important}
+  header{padding-top:0;border-bottom:1px solid #ddd}
+  h1{font-size:30pt}
+  .statement{grid-template-columns:1.4fr 1fr;gap:16px;padding-bottom:14px;margin-top:16px;break-inside:avoid}
+  .statement .card{padding:12px 14px;box-shadow:none}
+  .statement p{font-size:9pt;line-height:1.55}
+  .hero-figure img{min-height:0;max-height:62mm}
+  .stats{display:none}
+  main{padding-top:14px}
+  .grid{display:block;columns:2;column-gap:8mm}
+  .col{display:block}
+  .item{break-inside:avoid;page-break-inside:avoid;box-shadow:none;border:1px solid #DDD8D0;margin-bottom:6mm;display:block}
+  .item .frame::after{display:none}
+  .item h3{font-size:11pt}
+  .item p{font-size:8.5pt;line-height:1.45}
+  .mediums{padding-top:10mm;break-inside:avoid}
+  .cards4{gap:4mm}
+  footer{margin-top:8mm;padding:6mm 0;break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<div class="accent-bar"></div>
+
+<header>
+  <div class="wrap">
+    <div class="head-top">
+      <div>
+        <p class="eyebrow">Visual Arts &amp; Art Education Portfolio</p>
+        <h1>Abha Raturi</h1>
+        <p class="role">Visual Artist &amp; Art Educator</p>
+        <p class="creds">M.A. (Arts), B.Ed.<span class="sep">|</span>Drawing, Painting, Installations &amp; Mixed-Media Craft</p>
+      </div>
+      <div class="actions no-print">
+        <button class="btn btn-ghost" id="shuffleBtn" type="button">
+          <svg viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16 3h5v5M4 20L21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></svg>
+          Shuffle
+        </button>
+        <button class="btn btn-primary" id="printBtn" type="button">
+          <svg viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6.72 13.83c-.24.03-.48.06-.72.1m.72-.1a42.4 42.4 0 0110.56 0m-10.56 0L6.34 18m10.94-4.17c.24.03.48.06.72.1m-.72-.1L17.66 18m0 0l.23 2.52a1.13 1.13 0 01-1.12 1.23H7.23c-.66 0-1.18-.57-1.12-1.23L6.34 18m11.32 0h1.09A2.25 2.25 0 0021 15.75V9.46c0-1.09-.77-2.02-1.84-2.18a48 48 0 00-1.91-.25M6.34 18H5.25A2.25 2.25 0 013 15.75V9.46c0-1.09.77-2.02 1.84-2.18.63-.1 1.27-.18 1.91-.25m10.5 0a48.5 48.5 0 00-10.5 0m10.5 0V3.38c0-.62-.5-1.13-1.13-1.13h-8.25c-.62 0-1.12.5-1.12 1.13v3.65"/></svg>
+          Print / Save as PDF
+        </button>
+      </div>
+    </div>
+
+    <div class="statement">
+      <div class="card">
+        <p class="label"><i></i><span>Artist Statement</span></p>
+        <p>My work moves between fine art, traditional Indian folk motifs and large-scale experiential installations. Whether I am working on canvas, building intricate mixed-media pieces, or curating a school-wide art exhibition, the focus stays the same — telling a story through colour, texture and sustainable material.</p>
+        <p>As an educator I design hands-on projects, from Warli art and upcycled tyre sculpture to festival installations, that teach students to see everyday material as a creative tool. This portfolio gathers installation and exhibition work alongside a long-running series of handmade greeting cards.</p>
+        <div class="stats">
+          <div class="stat"><b id="statWorks">139</b><span>Works</span></div>
+          <div class="stat"><b>10</b><span>Disciplines</span></div>
+          <div class="stat"><b>2</b><span>Collections</span></div>
+        </div>
+      </div>
+      <figure class="hero-figure" style="margin:0">
+        <img src="images/ex-0009.jpg" alt="Hand-painted umbrella and lotus pond installation" />
+        <figcaption>Hand-Painted Umbrellas &amp; Lotus Pond — spatial installation</figcaption>
+      </figure>
+    </div>
+  </div>
+</header>
+
+<div class="toolbar no-print">
+  <div class="wrap toolbar-inner">
+    <div class="pills" id="pills" role="tablist" aria-label="Filter works by category"></div>
+    <div class="search">
+      <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5" stroke-linecap="round"/></svg>
+      <input id="searchInput" type="search" placeholder="Search works…" aria-label="Search works" />
+    </div>
+  </div>
+</div>
+
+<main>
+  <div class="wrap">
+    <div class="section-head">
+      <h2 id="sectionTitle">Selected Works</h2>
+      <p id="sectionCount">Showing all works</p>
+    </div>
+    <div class="grid" id="grid"></div>
+    <div class="empty" id="empty" style="display:none">No works match that search.</div>
+
+    <section class="mediums">
+      <div class="section-head">
+        <p class="eyebrow">Practice &amp; Expertise</p>
+        <h2>Core Mediums &amp; Specialties</h2>
+      </div>
+      <div class="cards4">
+        <div class="mcard">
+          <div class="ic ic-i"><svg viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M9.53 16.12a3 3 0 00-5.78 1.13 2.25 2.25 0 01-2.4 2.25 4.5 4.5 0 008.4-2.25c0-.4-.08-.78-.22-1.13zm0 0a16 16 0 003.39-1.62m-5.04-.02a16 16 0 011.62-3.4m3.42 3.42a16 16 0 004.76-4.65l3.88-5.81a1.15 1.15 0 00-1.6-1.6l-5.81 3.88a16 16 0 00-4.65 4.76m3.42 3.42a6.78 6.78 0 00-3.42-3.42"/></svg></div>
+          <h3>Fine Art</h3>
+          <p>Oil, acrylic and watercolour on canvas — portraiture, figure study, landscape and multi-panel polyptychs.</p>
+        </div>
+        <div class="mcard">
+          <div class="ic ic-t"><svg viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2.25m6.36.39l-1.59 1.59M21 12h-2.25m-.39 6.36l-1.59-1.59M12 18.75V21m-4.77-4.23l-1.59 1.59M5.25 12H3m4.23-4.77L5.64 5.64M15.75 12a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0z"/></svg></div>
+          <h3>Indian Folk &amp; Cultural</h3>
+          <p>Warli panels, mandala pen-and-ink work, festival rangoli and sculpted traditional masks.</p>
+        </div>
+        <div class="mcard">
+          <div class="ic ic-i"><svg viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M21 7.5l-9-5.25L3 7.5m18 0l-9 5.25m9-5.25v9l-9 5.25M3 7.5l9 5.25M3 7.5v9l9 5.25m0-9v9"/></svg></div>
+          <h3>3D &amp; Spatial Art</h3>
+          <p>Stage backdrops, board and timber cutouts, upcycled tyre sculpture and full exhibition design.</p>
+        </div>
+        <div class="mcard">
+          <div class="ic ic-t"><svg viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 14.25v-2.63a3.38 3.38 0 00-3.38-3.37h-1.5a1.13 1.13 0 01-1.12-1.13v-1.5a3.38 3.38 0 00-3.38-3.37H8.25m0 12.75h7.5m-7.5 3H12M10.5 2.25H5.63c-.63 0-1.13.5-1.13 1.13v17.25c0 .62.5 1.12 1.13 1.12h12.75c.62 0 1.12-.5 1.12-1.12V11.25a9 9 0 00-9-9z"/></svg></div>
+          <h3>Paper &amp; Mixed Media</h3>
+          <p>3D and pop-up greeting cards, corrugated craft, quilling, marbling and paper engineering.</p>
+        </div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <h2>Abha Raturi</h2>
+        <p class="sub">Visual Artist &amp; Art Educator &nbsp;•&nbsp; M.A. (Arts), B.Ed.</p>
+        <p class="tip no-print">Click any contact detail to edit it before printing or saving as PDF.</p>
+      </div>
+      <div class="contact">
+        <div><p class="k">Email</p><p class="v" contenteditable="true" spellcheck="false">abha.raturi@example.com</p></div>
+        <div><p class="k">Phone</p><p class="v" contenteditable="true" spellcheck="false">+91 98765 43210</p></div>
+        <div><p class="k">Location</p><p class="v" contenteditable="true" spellcheck="false">Chandigarh, India</p></div>
+      </div>
+    </div>
+    <p class="colophon">Portfolio of original work by Abha Raturi. Exhibition and installation pieces produced for DSB International Public School.</p>
+  </div>
+</footer>
+
+<div class="lb" id="lightbox" role="dialog" aria-modal="true" aria-label="Artwork viewer">
+  <button class="lb-btn lb-close" id="lbClose" type="button" aria-label="Close"><svg viewBox="0 0 24 24"><path stroke-linecap="round" d="M6 18L18 6M6 6l12 12"/></svg></button>
+  <button class="lb-btn lb-prev" id="lbPrev" type="button" aria-label="Previous"><svg viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg></button>
+  <button class="lb-btn lb-next" id="lbNext" type="button" aria-label="Next"><svg viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg></button>
+  <div class="lb-stage"><img id="lbImg" src="" alt="" /></div>
+  <div class="lb-cap">
+    <div class="tagline" id="lbCat"></div>
+    <h3 id="lbTitle"></h3>
+    <p id="lbDesc"></p>
+    <div class="count" id="lbCount"></div>
+  </div>
+</div>
+
+<script src="works.js"></script>
+<script>
+(function(){
+  var grid=document.getElementById('grid'), pills=document.getElementById('pills'),
+      empty=document.getElementById('empty'), search=document.getElementById('searchInput'),
+      sectionTitle=document.getElementById('sectionTitle'), sectionCount=document.getElementById('sectionCount');
+  var lb=document.getElementById('lightbox'), lbImg=document.getElementById('lbImg'),
+      lbCat=document.getElementById('lbCat'), lbTitle=document.getElementById('lbTitle'),
+      lbDesc=document.getElementById('lbDesc'), lbCount=document.getElementById('lbCount');
+  var active='all', query='', view=WORKS.slice(), order=WORKS.slice(), idx=0, lastCols=0;
+
+  document.getElementById('statWorks').textContent=WORKS.length;
+
+  function catLabel(c){ return (CATEGORIES.find(function(x){return x.id===c})||{}).label||c; }
+
+  function buildPills(){
+    var counts={}; WORKS.forEach(function(w){counts[w.cat]=(counts[w.cat]||0)+1});
+    var list=[{id:'all',label:'All Works',n:WORKS.length}].concat(
+      CATEGORIES.map(function(c){return {id:c.id,label:c.label,n:counts[c.id]||0}}).filter(function(c){return c.n>0}));
+    pills.innerHTML='';
+    list.forEach(function(c){
+      var b=document.createElement('button');
+      b.type='button'; b.className='pill'+(c.id===active?' active':'');
+      b.setAttribute('role','tab'); b.setAttribute('aria-selected',c.id===active);
+      b.innerHTML=c.label+' <small>'+c.n+'</small>';
+      b.addEventListener('click',function(){active=c.id;buildPills();render()});
+      pills.appendChild(b);
+    });
+  }
+
+  function colCount(){
+    var w=window.innerWidth;
+    if(w<560) return 1;
+    if(w<860) return 2;
+    if(w<1200) return 3;
+    return 4;
+  }
+
+  function card(w,i,forPrint){
+    var el=document.createElement('button');
+    el.type='button'; el.className='item'; el.setAttribute('aria-label','View '+w.title);
+    var load = forPrint ? 'eager' : 'lazy';
+    el.innerHTML='<div class="frame" style="aspect-ratio:'+w.w+'/'+w.h+'">'+
+      '<img loading="'+load+'" width="'+w.w+'" height="'+w.h+'" src="images/'+w.id+'.jpg" alt="'+
+      w.title.replace(/"/g,'&quot;')+'"></div>'+
+      '<div class="meta"><span class="tag">'+catLabel(w.cat)+'</span><h3>'+w.title+'</h3><p>'+w.desc+'</p></div>';
+    el.addEventListener('click',function(){open(i)});
+    return el;
+  }
+
+  /* Place items into the shortest column, in order, so reading order runs left to right. */
+  function layout(){
+    var n=colCount(); lastCols=n;
+    grid.innerHTML='';
+    var cols=[], heights=[];
+    for(var c=0;c<n;c++){
+      var d=document.createElement('div'); d.className='col';
+      grid.appendChild(d); cols.push(d); heights.push(0);
+    }
+    var colW=(grid.clientWidth-22*(n-1))/n;
+    view.forEach(function(w,i){
+      var shortest=0;
+      for(var c=1;c<n;c++){ if(heights[c]<heights[shortest]-0.5) shortest=c; }
+      cols[shortest].appendChild(card(w,i));
+      heights[shortest]+= colW*(w.h/w.w) + 132 + 22;   /* image + caption block + gap */
+    });
+  }
+
+  function render(){
+    var q=query.trim().toLowerCase();
+    view=order.filter(function(w){
+      if(active!=='all' && w.cat!==active) return false;
+      if(!q) return true;
+      return (w.title+' '+w.desc+' '+catLabel(w.cat)+' '+w.collection).toLowerCase().indexOf(q)>-1;
+    });
+    layout();
+    empty.style.display=view.length?'none':'block';
+    sectionTitle.textContent = active==='all' ? 'Selected Works' : catLabel(active);
+    sectionCount.textContent = view.length+(view.length===1?' work':' works')+(q?' matching “'+query.trim()+'”':'');
+  }
+
+  /* Only rebuild when the column count actually changes, so a resize never jumps the scroll position. */
+  var rt;
+  window.addEventListener('resize',function(){
+    clearTimeout(rt);
+    rt=setTimeout(function(){
+      if(colCount()===lastCols) return;
+      var y=window.scrollY; layout(); window.scrollTo(0,y);
+    },160);
+  });
+  window.addEventListener('beforeprint',function(){
+    grid.innerHTML='';
+    view.forEach(function(w,i){ grid.appendChild(card(w,i,true)); });
+  });
+  window.addEventListener('afterprint',layout);
+
+  function open(i){
+    idx=i; var w=view[idx]; if(!w) return;
+    lbImg.src='images/'+w.id+'.jpg'; lbImg.alt=w.title;
+    lbCat.textContent=catLabel(w.cat); lbTitle.textContent=w.title; lbDesc.textContent=w.desc;
+    lbCount.textContent=(idx+1)+' / '+view.length;
+    lb.classList.add('open'); document.body.style.overflow='hidden';
+  }
+  function close(){ lb.classList.remove('open'); document.body.style.overflow=''; }
+  function step(d){ if(!view.length) return; idx=(idx+d+view.length)%view.length; open(idx); }
+
+  document.getElementById('lbClose').addEventListener('click',close);
+  document.getElementById('lbPrev').addEventListener('click',function(e){e.stopPropagation();step(-1)});
+  document.getElementById('lbNext').addEventListener('click',function(e){e.stopPropagation();step(1)});
+  lb.addEventListener('click',function(e){ if(e.target===lb||e.target.classList.contains('lb-stage')) close(); });
+  document.addEventListener('keydown',function(e){
+    if(!lb.classList.contains('open')) return;
+    if(e.key==='Escape') close();
+    else if(e.key==='ArrowLeft') step(-1);
+    else if(e.key==='ArrowRight') step(1);
+  });
+
+  search.addEventListener('input',function(){query=this.value;render()});
+  var printed=false;
+  window.addEventListener('afterprint',function(){ printed=true; });
+  function alertFallback(){
+    var n=document.createElement('div');
+    n.style.cssText='position:fixed;left:50%;bottom:26px;transform:translateX(-50%);z-index:200;'+
+      'background:#1F1F1F;color:#fff;padding:12px 18px;border-radius:10px;font-size:13.5px;'+
+      'box-shadow:0 10px 30px rgba(0,0,0,.3)';
+    n.textContent='This viewer blocks printing — press Ctrl+P (Cmd+P on Mac) to save as PDF.';
+    document.body.appendChild(n);
+    setTimeout(function(){ n.remove(); }, 5000);
+  }
+  document.getElementById('printBtn').addEventListener('click',function(){
+    grid.innerHTML='';
+    view.forEach(function(w,i){ grid.appendChild(card(w,i,true)); });
+    var imgs=[].slice.call(grid.querySelectorAll('img'));
+    Promise.all(imgs.map(function(im){
+      return im.complete ? Promise.resolve() : new Promise(function(res){ im.onload=im.onerror=res; });
+    })).then(function(){
+      try{
+        window.print();
+      }catch(err){
+        layout();
+        alertFallback();
+      }
+      /* Some embedded viewers ignore window.print() silently rather than throwing. */
+      setTimeout(function(){ if(!printed) { layout(); } }, 1500);
+    });
+  });
+  document.getElementById('shuffleBtn').addEventListener('click',function(){
+    for(var i=order.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=order[i];order[i]=order[j];order[j]=t;}
+    render();
+  });
+
+  buildPills(); render();
+})();
+</script>
+</body>
+</html>
