@@ -15,7 +15,7 @@ A self-contained website. Open `index.html` in any browser; no internet or build
 | `assets/ui.js` | Reveal on scroll, stat counters, section rail, back-to-top |
 | `assets/testimonials.js` | Pulls approved feedback from your Google Sheet |
 | `works.js` | The catalogue: one line per artwork (title, description, category, size) |
-| `images/` | 139 artworks, letterbox bars cropped, resized for the web |
+| `images/` | The artworks, sized for the web. The works count on both pages comes from `works.js`, so it stays right as you add pieces. |
 
 The two pages each carry their own copy of the header and footer markup. That is
 deliberate — it keeps the site to plain files with no build step. If you change the
@@ -122,6 +122,6 @@ Any of the three supports pointing your own domain name at it later.
 ### Google Sites
 
 Google Sites cannot host a folder of HTML and JavaScript — it only builds pages inside its own
-editor. You would have to rebuild the layout by hand and upload all 139 images one at a time, and
+editor. You would have to rebuild the layout by hand and upload every image one at a time, and
 the filters, search and lightbox would be lost. If you specifically want a Google Sites page, the
 practical route is to host the site on one of the three above and embed or link to it from Sites.
