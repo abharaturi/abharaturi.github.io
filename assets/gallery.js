@@ -5,8 +5,18 @@
   var lb=document.getElementById('lightbox'), lbImg=document.getElementById('lbImg'),
       lbCat=document.getElementById('lbCat'), lbTitle=document.getElementById('lbTitle'),
       lbDesc=document.getElementById('lbDesc'), lbCount=document.getElementById('lbCount');
-  var active='all', query='', view=WORKS.slice(), order=WORKS.slice(), idx=0, lastCols=0;
-  var PAGE=30, shown=PAGE;   /* render in pages: 139 cards at once makes a phone page ~78,000px tall */
+  /* Newest first: anything carrying an `added` date floats to the top, most recent
+     leading. Everything undated keeps its catalogue order below. Add a dated entry
+     anywhere in works.js and it lands at the front of the gallery. */
+  var CATALOGUE = WORKS.slice().sort(function(a,b){
+    if (a.added && b.added) return a.added < b.added ? 1 : (a.added > b.added ? -1 : 0);
+    if (a.added) return -1;
+    if (b.added) return 1;
+    return 0;
+  });
+
+  var active='all', query='', view=CATALOGUE.slice(), order=CATALOGUE.slice(), idx=0, lastCols=0;
+  var PAGE=30, shown=PAGE;   /* render in pages: every card at once makes a phone page ~78,000px tall */
   var moreWrap=document.getElementById('moreWrap'), moreBtn=document.getElementById('moreBtn'),
       moreCount=document.getElementById('moreCount');
 
@@ -40,9 +50,12 @@
     var el=document.createElement('button');
     el.type='button'; el.className='item'; el.setAttribute('aria-label','View '+w.title);
     var load = forPrint ? 'eager' : 'lazy';
+    /* Works added in the last 90 days carry a marker; it disappears by itself. */
+    var recent = w.added && (Date.now() - new Date(w.added).getTime()) < 90*24*60*60*1000;
     el.innerHTML='<div class="frame" style="aspect-ratio:'+w.w+'/'+w.h+'">'+
       '<img loading="'+load+'" width="'+w.w+'" height="'+w.h+'" src="images/'+w.id+'.jpg" alt="'+
-      w.title.replace(/"/g,'&quot;')+'"></div>'+
+      w.title.replace(/"/g,'&quot;')+'">'+
+      (recent ? '<span class="recent">New</span>' : '')+'</div>'+
       '<div class="meta"><span class="tag">'+catLabel(w.cat)+'</span><h3>'+w.title+'</h3><p>'+w.desc+'</p></div>';
     el.addEventListener('click',function(){open(i)});
     return el;

@@ -32,8 +32,20 @@ contact details or the nav, change them in **both** HTML files.
 > Paths inside `about/index.html` start with `../` because it sits one folder down.
 > A new image there is `../images/x.jpg`, not `images/x.jpg`.
 
-**Add a new work** — drop the photo in `images/` named e.g. `ex-0063.jpg`, then add a line to
+**Add a new work** — drop the photo in `images/` named e.g. `ex-0064.jpg`, then add a line to
 `works.js` copying the shape of the lines around it (`w` and `h` are the image's pixel size).
+
+Include `added:"YYYY-MM-DD"` and the piece appears **first in the gallery**, ahead of
+everything undated, and carries a small "New" marker for 90 days. Several dated works
+sort newest first among themselves. Without a date it simply sits in catalogue order.
+
+```js
+{id:"ex-0064",added:"2027-01-20",w:900,h:1200,cat:"boards",
+ collection:"Exhibitions & Installations",title:"...",desc:"..."},
+```
+
+The works count on the gallery page counts `works.js` itself, so it updates on its own.
+The figure on the About page is typed in — change it there too.
 
 ## Feedback and testimonials
 

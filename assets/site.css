@@ -448,3 +448,10 @@ a:focus-visible,button:focus-visible,input:focus-visible,.item:focus-visible{
 .feedback .btn{flex:0 0 auto}
 @media(max-width:760px){.feedback{padding:22px 20px}.feedback .btn{width:100%;justify-content:center}}
 @media print{.feedback{display:none}}
+
+/* ---------- Recently added marker ---------- */
+.item .frame .recent{position:absolute;top:10px;left:10px;z-index:2;
+  background:var(--terracotta);color:#fff;font-size:10px;letter-spacing:.11em;
+  text-transform:uppercase;font-weight:600;padding:4px 9px;border-radius:999px;
+  box-shadow:0 2px 8px rgba(0,0,0,.18)}
+@media print{.item .frame .recent{display:none}}

@@ -79,7 +79,7 @@ var WORKS = [
 {id:"ex-0061",w:456,h:720,cat:"fineart",collection:"Exhibitions & Installations",title:"Shubha Deepawali — Ganesha",desc:"A silhouetted Ganesha against a glowing red ground, beneath a tiered hanging lamp."},
 {id:"ex-0062",w:1280,h:720,cat:"installations",collection:"Exhibitions & Installations",title:"Palette & Pencils — Courtyard View",desc:"The palette and pencil sculptures staged in the courtyard, scaled against the garden."},
 
-{id:"ex-0063",w:900,h:1200,cat:"boards",collection:"Exhibitions & Installations",title:"Founder's Day — A Vision That Lives On",desc:"A hand-lettered Founder's Day board celebrating the legacy of Dr. Kulwant Rai Ji, with dimensional red and blue lettering framed by layered paper dahlias, sunflowers and fern fronds, staged outdoors for assembly."},
+{id:"ex-0063",added:"2026-12-14",w:900,h:1200,cat:"boards",collection:"Exhibitions & Installations",title:"Founder's Day — A Vision That Lives On",desc:"A hand-lettered Founder's Day board celebrating the legacy of Dr. Kulwant Rai Ji, with dimensional red and blue lettering framed by layered paper dahlias, sunflowers and fern fronds, staged outdoors for assembly."},
 /* ——— Greeting Cards & Paper Art ——— */
 {id:"gc-0001",w:543,h:720,cat:"popup",collection:"Greeting Cards & Paper Art",title:"Birds in the Nest",desc:"Three-dimensional paper birds nested in lace over handmade charcoal paper, with quilled orange and violet blooms."},
 {id:"gc-0002",w:432,h:717,cat:"ink",collection:"Greeting Cards & Paper Art",title:"Diwali Mandala — Red",desc:"A half-mandala in fine black pen on red, edged with a woven border and scattered flying diyas."},
