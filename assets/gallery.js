@@ -50,12 +50,9 @@
     var el=document.createElement('button');
     el.type='button'; el.className='item'; el.setAttribute('aria-label','View '+w.title);
     var load = forPrint ? 'eager' : 'lazy';
-    /* Works added in the last 90 days carry a marker; it disappears by itself. */
-    var recent = w.added && (Date.now() - new Date(w.added).getTime()) < 90*24*60*60*1000;
     el.innerHTML='<div class="frame" style="aspect-ratio:'+w.w+'/'+w.h+'">'+
       '<img loading="'+load+'" width="'+w.w+'" height="'+w.h+'" src="images/'+w.id+'.jpg" alt="'+
-      w.title.replace(/"/g,'&quot;')+'">'+
-      (recent ? '<span class="recent">New</span>' : '')+'</div>'+
+      w.title.replace(/"/g,'&quot;')+'"></div>'+
       '<div class="meta"><span class="tag">'+catLabel(w.cat)+'</span><h3>'+w.title+'</h3><p>'+w.desc+'</p></div>';
     el.addEventListener('click',function(){open(i)});
     return el;

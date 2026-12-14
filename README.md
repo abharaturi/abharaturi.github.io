@@ -36,8 +36,8 @@ contact details or the nav, change them in **both** HTML files.
 `works.js` copying the shape of the lines around it (`w` and `h` are the image's pixel size).
 
 Include `added:"YYYY-MM-DD"` and the piece appears **first in the gallery**, ahead of
-everything undated, and carries a small "New" marker for 90 days. Several dated works
-sort newest first among themselves. Without a date it simply sits in catalogue order.
+everything undated. Several dated works sort newest first among themselves. Without a
+date it simply sits in catalogue order.
 
 ```js
 {id:"ex-0064",added:"2027-01-20",w:900,h:1200,cat:"boards",
