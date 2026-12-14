@@ -97,6 +97,21 @@ including anything you decided not to show.
 Until both URLs are filled in, the testimonials and feedback blocks stay
 hidden, so the page never shows a half-built feature.
 
+## After you push
+
+GitHub Pages serves files with `cache-control: max-age=600`, so a browser that
+has visited before may show a copy up to **10 minutes old**. The site is live
+straight away; you are just looking at a cached one.
+
+- To see it now: **Cmd/Ctrl + Shift + R**, or pull-to-refresh on a phone.
+- New visitors always get the current version.
+
+The `?v=` on the script and stylesheet links in both HTML files exists so the
+page can never load new HTML with old JavaScript, which could break rather than
+just look stale. If you change anything in `assets/` or `works.js`, bump that
+string in **both** HTML files — any new value works, e.g. the date. If you
+forget, the cache clears itself within ten minutes anyway.
+
 ## Categories
 
 `installations`, `fineart`, `boards`, `rangoli`, `tyre`, `student`,
